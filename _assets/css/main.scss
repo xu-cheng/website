@@ -276,6 +276,14 @@ body {
 
 
 .bibliography {
+    .csl-left-margin {
+        display: none;
+    }
+
+    .csl-right-inline {
+        display: inline;
+    }
+
     .addendum {
         color: #606060;
     }
