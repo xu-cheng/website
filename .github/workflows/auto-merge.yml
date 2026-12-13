@@ -2,33 +2,49 @@ name: auto-merge
 on: pull_request_target
 jobs:
   check:
-    if: github.actor == 'dependabot[bot]'
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
     permissions:
       pull-requests: read
     runs-on: ubuntu-latest
     outputs:
       result: ${{ steps.check.outputs.result }}
     steps:
-      - run: pip install semver
       - id: check
         run: |
-          from semver import VersionInfo
           import os
           import re
 
+          def parse_version(value):
+              match = re.fullmatch(r"(\d+)\.(\d+)(?:\.(\d+))?", value)
+              if not match:
+                  raise ValueError(f"invalid version: {value}")
+              major, minor, patch = match.groups()
+              return int(major), int(minor), int(patch) if patch is not None else 0
+
           title = os.environ["PR_TITLE"]
-          match = re.search(r"from ([\d\.]+) to ([\d\.]+)", title)
-          from_version = VersionInfo.parse(match.group(1))
-          to_version = VersionInfo.parse(match.group(2))
-          print(f"version info: {from_version} -> {to_version}")
-          if from_version.major == to_version.major and (from_version.major > 0 or from_version.minor == to_version.minor):
-              print("::set-output name=result::pass")
+          match = re.search(r"from (\S+) to (\S+)", title)
+          result = "fail"
+
+          if match:
+              try:
+                  from_major, from_minor, from_patch = parse_version(match.group(1))
+                  to_major, to_minor, to_patch = parse_version(match.group(2))
+              except ValueError as error:
+                  print(error)
+              else:
+                  print(f"version info: {from_major}.{from_minor}.{from_patch} -> {to_major}.{to_minor}.{to_patch}")
+                  if from_major == to_major and (from_major > 0 or from_minor == to_minor):
+                      result = "pass"
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"result={result}\n")
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
+        continue-on-error: false
         shell: python
 
   auto-merge:
-    if: github.actor == 'dependabot[bot]'
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
     permissions:
       pull-requests: write
       contents: write
