@@ -545,3 +545,19 @@
     abstract = {Blockchain provides a decentralized and tamper-resistant ledger for securely recording transactions across a network of untrusted nodes. While its transparency and integrity are beneficial, the substantial storage requirements for maintaining a complete transaction history present significant challenges. For example, Ethereum nodes require around 23TB of storage, with an annual growth rate of 4TB. Prior studies have employed various strategies to mitigate the storage challenges. Notably, COLE significantly reduces storage size and improves throughput by adopting a column-based design that incorporates a learned index, effectively eliminating data duplication in the storage layer. However, this approach has limitations in supporting chain reorganization during blockchain forks and state pruning to minimize storage overhead. In this paper, we propose COLE\textsuperscript{+}, an enhanced storage solution designed to address these limitations. COLE\textsuperscript{+} incorporates a novel rewind‐supported in-memory tree structure for handling chain reorganization, leveraging content‐defined chunking (CDC) to maintain a consistent hash digest for each block. For on‐disk storage, a new two-level Merkle Hash Tree (MHT) structure, called prunable version tree, is developed to facilitate efficient state pruning. Both theoretical and empirical analyses show the effectiveness of COLE\textsuperscript{+} and its potential for practical application in real-world blockchain systems.},
     keywords = {selected},
 }
+
+@inproceedings{SIGMOD27:c3mq,
+    author = {Wang, Haixin
+              and Xu, Cheng
+              and Wang, Qichen
+              and Hu, Haibo
+              and Xu, Jianliang},
+    author+an = {2=highlight},
+    title = {Secure Collaborative Query Processing in Multi-Consortium Permissioned Blockchains},
+    booktitle = {Proceedings of the 2027 ACM SIGMOD International Conference on Management of Data (\textbf{SIGMOD '27})},
+    year = {2027},
+    month = {6},
+    address = {Huntington Beach, CA, USA},
+    addendum = {Full Paper},
+    abstract = {Permissioned blockchains enable collaborative query processing on private data held by multiple consortia. However, ensuring both data confidentiality and query integrity in such a multi-consortium setting presents significant challenges. To address this, we first propose a consensus-based querying framework that integrates blockchain consensus with secure multi-party computation (MPC). This framework advances the state-of-the-art Oblivious Yannakakis protocol by (i) achieving enhanced security against non-colluding adversaries via blockchain consensus, and (ii) extending two-party MPC to the multi-consortium setting through secret re-sharing. To further optimize efficiency while preserving security, we propose a novel delegation-based framework. This approach offloads heavy computations to delegated provers using succinct cryptographic proofs, significantly reducing costly on-chain operations. For both frameworks, we introduce a query plan optimizer using dynamic programming to minimize consensus overhead. Collectively, the consensus-based and delegation-based approaches constitute the first complete solution to support secure and efficient query processing across mutually distrusting blockchain consortia. Our security analysis and empirical evaluation demonstrate the effectiveness and efficiency of the proposed solutions.},
+}
